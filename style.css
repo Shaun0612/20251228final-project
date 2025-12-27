@@ -1,0 +1,327 @@
+/* 基本重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 顏色變數：淺色模式 (粉嫩鬆軟可愛) */
+:root {
+    --bg-color: #fff0f5;
+    --text-color: #5d4037;
+    --primary-color: #ff8fb1;
+    --accent-color: #ffc1e3;
+    --header-bg: #ffffff;
+    --card-bg: #ffffff;
+    --border-color: #ffc1e3;
+    --animation-color: rgba(255, 143, 177, 0.3);
+}
+
+/* 顏色變數：深色模式 (高對比神祕感) */
+body.dark-mode {
+    --bg-color: #1a1a2e;
+    --text-color: #e0e0e0;
+    --primary-color: #00d2ff;
+    --accent-color: #3a0ca3;
+    --header-bg: #16213e;
+    --card-bg: #0f3460;
+    --border-color: #4361ee;
+    --animation-color: rgba(67, 97, 238, 0.3);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* 導航 */
+header {
+    background-color: var(--header-bg);
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+header h1 a:hover {
+    color: var(--primary-color);
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+
+/* 首頁英雄區 */
+#hero {
+    height: 80vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--accent-color) 100%);
+}
+
+#hero.active {
+    display: flex;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.animate-text {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 首頁動畫 */
+.hero-animation {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--animation-color);
+    border-radius: 50%;
+    filter: blur(50px);
+    z-index: -1;
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1) translate(-20%, -20%); }
+    100% { transform: scale(1.5) translate(20%, 20%); }
+}
+
+/* 個人資料 */
+section {
+    padding: 80px 0;
+}
+
+/* 頁面切換設定 (SPA模式) */
+main {
+    min-height: 80vh; /* 確保內容較少時 footer 不會跑上來 */
+}
+
+main > section {
+    display: none; /* 預設隱藏所有區塊 */
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+main > section.active {
+    display: block; /* 只顯示有 active class 的區塊 */
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.profile-info {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.profile-info p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.profile-avatar img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.profile-details {
+    flex: 1;
+}
+
+/* 作品集 */
+.gallery, .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.gallery-item img, .video-item iframe, .video-item img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: translateY(-5px);
+}
+
+.bilibili-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+}
+
+.video-item iframe {
+    aspect-ratio: 16 / 9;
+}
+
+/* 社交與頻道 */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.social-item {
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.3s ease;
+}
+
+.social-item:hover {
+    opacity: 0.8;
+}
+
+/* 頁尾 */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* 回應式設計 */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5rem;
+    }
+
+    .profile-info {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* 模式切換動畫 */
+body.mode-transitioning::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 150vmax; /* 確保圓形夠大能覆蓋四個角落 */
+    height: 150vmax;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 9999;
+    pointer-events: none;
+    animation: circle-wipe 0.6s ease-in-out forwards;
+}
+
+@keyframes circle-wipe {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
